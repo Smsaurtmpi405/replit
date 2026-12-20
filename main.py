@@ -1,4 +1,4 @@
-from Magaz.header import (
+from header import (
     save_products,
     save_clients,
     save_employees,
@@ -8,10 +8,10 @@ from Magaz.header import (
     show_trash,
 )
 
-save_products()
-save_clients()
-save_employees()
-save_orders()
+#save_products()
+#save_clients()
+#save_employees()
+#save_orders()
 
 user_choice = input("Menu:\n 1 - Заказ продукции.\n 2 - Корзина.\n 3 - Аккаунт.\n ")
 
