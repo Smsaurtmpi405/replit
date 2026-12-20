@@ -13,6 +13,8 @@ from header import (
 #save_employees()
 #save_orders()
 
+# GG WP DA DA
+
 user_choice = input("Menu:\n 1 - Заказ продукции.\n 2 - Корзина.\n 3 - Аккаунт.\n ")
 
 if user_choice == "1":
