@@ -1,6 +1,6 @@
 
 import random
-from Magaz.arrays import *
+from arrays import *
 
 
 def save_clients():
@@ -174,3 +174,72 @@ def show_trash():
     for i in range(0, len(goods), 3):
         if user_number_phone + "\n" == goods[i]:
             print(goods[i + 1],"   ", goods[i + 2])
+
+
+
+def create_account():
+    print("1 - Войти в аккаунт")
+    print("2 - Создать аккаунт")
+
+    user_choice = input("Выбери действие: ")
+
+    if user_choice == "1":
+
+        user_phone = input("Введи номер телефона: ")
+
+        with open("clients.txt", "r", encoding="utf-8") as file:
+            clients = file.readlines()
+
+        found = False
+
+        for i in range(0, len(clients), 6):
+
+            if user_phone == clients[i + 4].strip():
+
+                print("\nМой аккаунт:")
+                print("Имя:", clients[i + 1].strip())
+                print("Фамилия:", clients[i + 2].strip())
+                print("Город:", clients[i + 3].strip())
+                print("Телефон:", clients[i + 4].strip())
+                print("Почта:", clients[i + 5].strip())
+
+                found = True
+
+        if found == False:
+            print("Аккаунт не найден")
+
+    elif user_choice == "2":
+
+        name = input("Введи имя: ")
+        surname = input("Введи фамилию: ")
+        city = input("Введи город: ")
+        phone = input("Введи номер телефона: ")
+        email = input("Введи почту: ")
+
+        with open("clients.txt", "r", encoding="utf-8") as file:
+            clients = file.readlines()
+
+        found = False
+
+        for i in range(0, len(clients), 6):
+            if phone == clients[i + 4].strip():
+                found = True
+
+        if found == True:
+            print("Такой аккаунт уже существует")
+
+        else:
+            client_id = len(clients) // 6 + 1
+
+            with open("clients.txt", "a", encoding="utf-8") as file:
+                file.write(str(client_id) + "\n")
+                file.write(name + "\n")
+                file.write(surname + "\n")
+                file.write(city + "\n")
+                file.write(phone + "\n")
+                file.write(email + "\n")
+
+            print("Аккаунт успешно создан!")
+
+    else:
+        print("Неверный выбор")
