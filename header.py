@@ -1,4 +1,3 @@
-
 import random
 from arrays import *
 
@@ -64,7 +63,7 @@ def add_trash(user_phone, mss_goods):
             file.write(mss_goods[i + 2] + "\n")
 
 
-def make_orders():
+def make_orders(user_phone):
     tmp_index = 0
     tmp_index_2 = 4
     mss_number_phone = []
@@ -78,7 +77,7 @@ def make_orders():
             tmp_index_2 += 6
         tmp_index += 1
 
-    user_phone = input("Введи номер телефона: ")
+    # user_phone = input("Введи номер телефона: ")
 
     if user_phone not in mss_number_phone:
         print("Такого клиента нет")
@@ -163,83 +162,103 @@ def make_orders():
         print(mss_goods)
 
 
-def show_trash():
+def show_trash(user_phone):
     with open("trash.txt", "r", encoding="utf-8") as file:
         goods = file.readlines()
 
-    user_number_phone = input("Введи номер телефона: ")
+    # user_number_phone = input("Введи номер телефона: ")
 
     print("Корзина:")
     print("Товар:", "   Количество")
     for i in range(0, len(goods), 3):
-        if user_number_phone + "\n" == goods[i]:
-            print(goods[i + 1],"   ", goods[i + 2])
+        if user_phone + "\n" == goods[i]:
+            print(goods[i + 1], "   ", goods[i + 2])
 
+
+def show_account(user_phone):
+    with open("clients.txt", "r", encoding="utf-8") as file:
+        clients = file.readlines()
+
+    found = False
+
+    for i in range(0, len(clients), 6):
+
+        if user_phone == clients[i + 4].strip():
+            print("\nМой аккаунт:")
+            print("Имя:", clients[i + 1].strip())
+            print("Фамилия:", clients[i + 2].strip())
+            print("Город:", clients[i + 3].strip())
+            print("Телефон:", clients[i + 4].strip())
+            print("Почта:", clients[i + 5].strip())
+
+            found = True
+
+    if found == False:
+        print("Аккаунт не найден")
 
 
 def create_account():
-    print("1 - Войти в аккаунт")
-    print("2 - Создать аккаунт")
+    name = input("Введи имя: ")
+    surname = input("Введи фамилию: ")
+    city = input("Введи город: ")
+    while True:
+        phone = input("Введи номер телефона: ") #+380675517896
+        if phone.[1-11].isdigit() and len(phone) == 12 and phone[0] == '+':
+            while True:
+                email = input("Введи почту: ") # @gmail.com/ukr.net/
 
-    user_choice = input("Выбери действие: ")
+                with open("clients.txt", "r", encoding="utf-8") as file:
+                    clients = file.readlines()
 
-    if user_choice == "1":
+                found = False
 
-        user_phone = input("Введи номер телефона: ")
+                for i in range(0, len(clients), 6):
+                    if phone == clients[i + 4].strip():
+                        found = True
 
-        with open("clients.txt", "r", encoding="utf-8") as file:
-            clients = file.readlines()
+                if found:
+                    print("Такой аккаунт уже существует")
 
-        found = False
+                else:
+                    client_id = len(clients) // 6 + 1
 
-        for i in range(0, len(clients), 6):
+                    with open("clients.txt", "a", encoding="utf-8") as file:
+                        file.write(str(client_id) + "\n")
+                        file.write(name + "\n")
+                        file.write(surname + "\n")
+                        file.write(city + "\n")
+                        file.write(phone + "\n")
+                        file.write(email + "\n")
 
-            if user_phone == clients[i + 4].strip():
+                    print("Аккаунт успешно создан!")
+                    break
 
-                print("\nМой аккаунт:")
-                print("Имя:", clients[i + 1].strip())
-                print("Фамилия:", clients[i + 2].strip())
-                print("Город:", clients[i + 3].strip())
-                print("Телефон:", clients[i + 4].strip())
-                print("Почта:", clients[i + 5].strip())
+                return phone
 
-                found = True
 
-        if found == False:
-            print("Аккаунт не найден")
+def print_menu(user_number_phone):
+    while True:
 
-    elif user_choice == "2":
+        user_choice = input(
+            "Menu:\n"
+            "1 - Заказ продукции.\n"
+            "2 - Корзина.\n"
+            "3 - Аккаунт.\n"
+            "0 - Выход.\n"
+        )
 
-        name = input("Введи имя: ")
-        surname = input("Введи фамилию: ")
-        city = input("Введи город: ")
-        phone = input("Введи номер телефона: ")
-        email = input("Введи почту: ")
+        if user_choice == "1":
+            make_orders(user_number_phone)
 
-        with open("clients.txt", "r", encoding="utf-8") as file:
-            clients = file.readlines()
+        elif user_choice == "2":
+            show_trash(user_number_phone)
 
-        found = False
+        elif user_choice == "3":
+            show_account(user_number_phone)
 
-        for i in range(0, len(clients), 6):
-            if phone == clients[i + 4].strip():
-                found = True
-
-        if found == True:
-            print("Такой аккаунт уже существует")
+        elif user_choice == "0":
+            print("Выход из программы")
+            break
 
         else:
-            client_id = len(clients) // 6 + 1
-
-            with open("clients.txt", "a", encoding="utf-8") as file:
-                file.write(str(client_id) + "\n")
-                file.write(name + "\n")
-                file.write(surname + "\n")
-                file.write(city + "\n")
-                file.write(phone + "\n")
-                file.write(email + "\n")
-
-            print("Аккаунт успешно создан!")
-
-    else:
-        print("Неверный выбор")
+            print("Неверный выбор")

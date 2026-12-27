@@ -7,38 +7,23 @@ from header import (
     add_trash,
     show_trash,
     create_account,
+    show_account,
+print_menu,
 )
 
 save_products()
 save_clients()
 save_employees()
 save_orders()
-while True:
 
-    user_choice = input(
-        "Menu:\n"
-        "1 - Заказ продукции.\n"
-        "2 - Корзина.\n"
-        "3 - Аккаунт.\n"
-        "0 - Выход.\n"
-    )
+user_choice = input('login or create account: ')
 
-    if user_choice == "1":
-        make_orders()
+if user_choice == "login":
+    # user_number_phone = input('Enter your number: ')
+    # print_menu(user_number_phone)
+    print_menu(input('Enter your number: '))
 
-    elif user_choice == "2":
-        show_trash()
-
-    elif user_choice == "3":
-        create_account()
-
-    elif user_choice == "0":
-        print("Выход из программы")
-        break
-
-    else:
-        print("Неверный выбор")
-
-
-# создать цикл - чтоб можно было выбирать пункты
-# создать аккаунт (номер,фио,заказы)
+elif user_choice == "create":
+    # user_number_phone = create_account()
+    # print_menu(user_number_phone)
+    print_menu(create_account())
